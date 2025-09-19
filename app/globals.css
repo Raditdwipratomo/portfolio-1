@@ -1,26 +1,40 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html {
+  scroll-behavior: smooth;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Smooth transition untuk semua elemen yang berubah warna */
+* {
+  transition: background-color 0.5s ease, color 0.5s ease,
+    border-color 0.5s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.5s ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Kecualikan elemen tertentu agar tidak lag */
+input,
+textarea,
+button {
+  transition: none;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+input:focus,
+textarea:focus,
+button:hover {
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Animasi float lebih slow & smooth */
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.dark .group:hover .glow-on-hover {
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+}
+
+.glow-on-hover {
+  transition: box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
